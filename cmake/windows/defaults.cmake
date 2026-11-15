@@ -5,7 +5,12 @@ include_guard(GLOBAL)
 # Enable find_package targets to become globally available targets
 set(CMAKE_FIND_PACKAGE_TARGETS_GLOBAL TRUE)
 
-include(buildspec)
+set(OBS_SDK_PATH "" CACHE PATH "Prefix of an existing OBS development SDK")
+if(OBS_SDK_PATH)
+  list(PREPEND CMAKE_PREFIX_PATH "${OBS_SDK_PATH}")
+else()
+  include(buildspec)
+endif()
 
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
   set(

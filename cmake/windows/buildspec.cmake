@@ -6,7 +6,7 @@ include(buildspec_common)
 
 # _check_dependencies_windows: Set up Windows slice for _check_dependencies
 function(_check_dependencies_windows)
-  set(arch ${CMAKE_VS_PLATFORM_NAME})
+  string(TOLOWER "${CMAKE_VS_PLATFORM_NAME}" arch)
   set(platform windows-${arch})
 
   set(dependencies_dir "${CMAKE_CURRENT_SOURCE_DIR}/.deps")
@@ -17,6 +17,7 @@ function(_check_dependencies_windows)
   set(obs-studio_filename "VERSION.zip")
   set(obs-studio_destination "obs-studio-VERSION")
   set(dependencies_list prebuilt qt6 obs-studio)
+  set(dependencies_key windowsDependencies)
 
   _check_dependencies()
 endfunction()
